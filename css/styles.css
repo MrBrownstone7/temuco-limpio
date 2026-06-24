@@ -1,0 +1,22 @@
+/* Ajustes compartidos para Leaflet y UI Mobile-First */
+body { background-color: #f1f5f9; /* slate-100 */ }
+
+.custom-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background-color: white;
+    border-radius: 50%;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border: 2px solid #e2e8f0;
+}
+
+/* Asegurar que Leaflet quede por debajo de la UI de Tailwind */
+.leaflet-container { z-index: 10; }
+.ui-layer { z-index: 1000; }
+
+/* Scroll horizontal sin barra visible para chips de filtro */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(node \"C:\\\\Users\\\\bruni\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-bruni-Desktop-temuco-limpio\\\\c4ec9304-9395-4c7e-8a93-be3d74d8cfdf\\\\scratchpad\\\\inspect2.js\")",
+      "Bash(java -version)",
+      "Bash(npx --yes firebase-tools --version)",
+      "Bash(mkdir -p \"/c/Users/bruni/AppData/Local/Temp/claude/c--Users-bruni-Desktop-temuco-limpio/c4ec9304-9395-4c7e-8a93-be3d74d8cfdf/scratchpad/tools\")",
+      "Read(//c/Users/bruni/AppData/Local/Temp/claude/c--Users-bruni-Desktop-temuco-limpio/c4ec9304-9395-4c7e-8a93-be3d74d8cfdf/scratchpad/**)",
+      "Bash(npm init *)",
+      "Bash(npm install *)",
+      "Bash(tail -60 \"/c/Users/bruni/AppData/Local/npm-cache/_logs/2026-06-24T11_35_48_752Z-debug-0.log\" 2>/dev/null | grep -A5 -B5 \"ERR_INVALID_ARG_TYPE\")",
+      "Read(//c/Users/bruni/AppData/Local/npm-cache/_logs/**)",
+      "Bash(curl -sL -o jdk21.zip \"https://api.adoptium.net/v3/binary/latest/21/ga/windows/x64/jdk/hotspot/normal/eclipse\" --max-time 90)",
+      "PowerShell(node \"C:\\\\Users\\\\bruni\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-bruni-Desktop-temuco-limpio\\\\c4ec9304-9395-4c7e-8a93-be3d74d8cfdf\\\\scratchpad\\\\debug-register.js\")"
+    ]
+  }
+}

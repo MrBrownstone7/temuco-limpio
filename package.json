@@ -1,0 +1,12 @@
+{
+  "name": "temuco-limpio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TemucoLimpio - Plataforma de trazabilidad logistica de residuos (frontend estatico + funciones serverless en /api)",
+  "engines": {
+    "node": "20.x"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.6.0"
+  }
+}

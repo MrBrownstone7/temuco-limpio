@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TemucoLimpio - Trazabilidad Logística de Residuos</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-blue': '#1e3a8a', // blue-900
+                        'brand-green': '#16a34a', // green-600
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="flex items-center justify-center min-h-screen" data-active-nav="mapa">
+
+    <div class="w-full min-w-0 h-screen sm:h-[800px] sm:w-[400px] sm:rounded-[2.5rem] sm:border-[8px] border-gray-900 bg-white shadow-2xl relative flex flex-col overflow-hidden">
+
+        <header class="bg-brand-green text-white p-4 shadow-md ui-layer flex items-center justify-between shrink-0">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-leaf text-white"></i>
+                <h1 class="font-bold text-lg tracking-wide">TemucoLimpio</h1>
+            </div>
+            <button class="text-white hover:text-gray-200 transition">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </header>
+
+        <div id="toast-notification" class="absolute top-20 left-1/2 -translate-x-1/2 w-11/12 bg-brand-green text-white p-4 rounded-xl shadow-lg transform -translate-y-[150%] opacity-0 transition-all duration-500 ui-layer flex items-start gap-3">
+            <i class="fa-solid fa-bell text-xl mt-1 animate-pulse"></i>
+            <div>
+                <h3 class="font-bold">¡Atención!</h3>
+                <p class="text-sm leading-tight mt-1">El camión de basura está a menos de 500 metros. Es momento de sacar tus residuos.</p>
+            </div>
+            <button onclick="hideToast()" class="ml-auto text-white hover:text-gray-200">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div id="map" class="flex-grow w-full"></div>
+
+        <div class="bg-white rounded-t-3xl shadow-[0_-10px_15px_-3px_rgba(0,0,0,0.1)] p-5 ui-layer shrink-0 relative">
+            <div class="w-12 h-1.5 bg-gray-300 rounded-full mx-auto mb-4"></div>
+            <h2 class="text-gray-800 font-bold text-lg mb-3">Estado del Servicio</h2>
+
+            <div class="flex items-center gap-4 bg-gray-50 p-3 rounded-xl border border-gray-100">
+                <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center text-brand-green shrink-0">
+                    <i class="fa-solid fa-truck-fast text-xl"></i>
+                </div>
+                <div class="flex-grow min-w-0">
+                    <p class="text-sm text-gray-500 font-medium" id="vehicle-plate-display">Buscando camión de tu sector…</p>
+                    <div class="flex items-baseline gap-1">
+                        <span class="font-bold text-2xl text-gray-800" id="distance-display">--</span>
+                        <span class="text-sm text-gray-600 font-medium">metros</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="w-full mt-4 bg-brand-green text-white font-semibold py-3 rounded-xl hover:bg-green-700 transition shadow-md active:scale-[0.98]">
+                Ver Detalles de Ruta
+            </button>
+        </div>
+
+        <nav id="bottom-nav" class="bg-white border-t border-gray-100 ui-layer shrink-0 flex items-center px-2 py-2"></nav>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+    <script src="js/firebase-config.js"></script>
+    <script src="js/firebase-init.js"></script>
+    <script src="js/profile-store.js"></script>
+    <script src="js/auth-guard.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/recycling-data.js"></script>
+    <script src="js/gps-sim.js"></script>
+</body>
+</html>

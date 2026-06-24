@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TemucoLimpio - Panel de administración</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-blue': '#1e3a8a',
+                        'brand-green': '#16a34a',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-slate-100">
+
+    <div class="w-full min-w-0 h-screen sm:h-[800px] sm:w-[400px] sm:rounded-[2.5rem] sm:border-[8px] border-gray-900 bg-white shadow-2xl relative flex flex-col overflow-hidden">
+
+        <header class="bg-brand-green text-white p-4 shadow-md ui-layer flex items-center gap-3 shrink-0">
+            <a href="perfil.html" class="text-white hover:text-gray-200">
+                <i class="fa-solid fa-arrow-left text-lg"></i>
+            </a>
+            <div>
+                <h1 class="font-bold text-lg leading-tight">Flota</h1>
+                <p class="text-xs text-green-100">Panel de administración</p>
+            </div>
+            <button id="seed-btn" class="ml-auto text-xs font-semibold bg-white/15 hover:bg-white/25 transition rounded-lg px-3 py-1.5">
+                <i class="fa-solid fa-seedling mr-1"></i>Sembrar demo
+            </button>
+        </header>
+
+        <div id="banner" class="hidden mx-4 mt-3 text-sm rounded-lg px-3 py-2 shrink-0"></div>
+
+        <div id="bootstrap-panel" class="flex-grow overflow-y-auto p-6 flex-col items-center justify-center text-center" style="display:none;">
+            <div class="w-16 h-16 rounded-2xl bg-green-50 flex items-center justify-center text-brand-green mb-4">
+                <i class="fa-solid fa-user-shield text-3xl"></i>
+            </div>
+            <h2 class="font-bold text-gray-800 text-lg">Aún no hay administrador</h2>
+            <p class="text-sm text-gray-500 mt-2">Pulsa "Sembrar demo" arriba para convertirte en el primer administrador y crear 3 camiones de ejemplo en distintos sectores.</p>
+        </div>
+
+        <div id="admin-panel" class="flex-grow flex-col overflow-hidden" style="display:none;">
+            <div id="vehicle-list" class="flex-grow overflow-y-auto p-4 space-y-3 bg-slate-50"></div>
+
+            <div class="p-4 ui-layer shrink-0 border-t border-gray-100 bg-white">
+                <button id="add-vehicle-btn" class="w-full bg-brand-green text-white font-semibold py-3 rounded-xl hover:bg-green-700 transition shadow-md active:scale-[0.98]">
+                    <i class="fa-solid fa-plus mr-2"></i>Agregar camión
+                </button>
+            </div>
+        </div>
+
+        <div id="vehicle-modal" class="absolute inset-0 ui-layer hidden">
+            <div id="vehicle-modal-backdrop" class="absolute inset-0 bg-black/40"></div>
+            <div class="absolute bottom-0 left-0 right-0 bg-white rounded-t-3xl p-5 shadow-2xl">
+                <div class="w-12 h-1.5 bg-gray-300 rounded-full mx-auto mb-4"></div>
+                <h2 id="vehicle-modal-title" class="font-bold text-lg text-gray-800 mb-3">Nuevo camión</h2>
+
+                <form id="vehicle-form" class="space-y-3">
+                    <input type="hidden" id="vehicle-id">
+                    <div>
+                        <label class="text-xs text-gray-500">Patente</label>
+                        <input id="vehicle-plate" type="text" required placeholder="AB-CD-12"
+                            class="w-full mt-1 text-sm text-gray-700 border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-green/40">
+                    </div>
+                    <div>
+                        <label class="text-xs text-gray-500">Modelo</label>
+                        <input id="vehicle-model" type="text" placeholder="Camión Recolector"
+                            class="w-full mt-1 text-sm text-gray-700 border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-green/40">
+                    </div>
+                    <div>
+                        <label class="text-xs text-gray-500">Sector asignado</label>
+                        <select id="vehicle-sector" class="w-full mt-1 text-sm text-gray-700 border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-green/40"></select>
+                    </div>
+                    <div>
+                        <label class="text-xs text-gray-500">Módulo GPS</label>
+                        <input id="vehicle-gps" type="text" placeholder="GPS-MOD-004"
+                            class="w-full mt-1 text-sm text-gray-700 border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-green/40">
+                    </div>
+
+                    <div id="vehicle-form-error" class="hidden text-sm text-red-600"></div>
+
+                    <div class="flex gap-2 pt-2">
+                        <button type="button" id="cancel-vehicle-btn" class="flex-1 py-2.5 rounded-xl border border-gray-200 text-gray-600 font-semibold hover:bg-gray-50">Cancelar</button>
+                        <button type="submit" id="save-vehicle-btn" class="flex-1 py-2.5 rounded-xl bg-brand-green text-white font-semibold hover:bg-green-700">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+    <script src="js/firebase-config.js"></script>
+    <script src="js/firebase-init.js"></script>
+    <script src="js/profile-store.js"></script>
+    <script src="js/auth-guard.js"></script>
+    <script src="js/sectors.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

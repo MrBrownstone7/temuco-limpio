@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TemucoLimpio - Puntos de Reciclaje</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-blue': '#1e3a8a',
+                        'brand-green': '#16a34a',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="flex items-center justify-center min-h-screen" data-active-nav="reciclar">
+
+    <div class="w-full min-w-0 h-screen sm:h-[800px] sm:w-[400px] sm:rounded-[2.5rem] sm:border-[8px] border-gray-900 bg-white shadow-2xl relative flex flex-col overflow-hidden">
+
+        <header class="bg-brand-green text-white p-5 pb-4 shadow-md ui-layer shrink-0">
+            <h1 class="font-bold text-2xl">Puntos de Reciclaje</h1>
+            <p id="points-count" class="text-sm text-green-100 mt-0.5">-- puntos encontrados</p>
+
+            <div id="category-filters" class="flex items-center gap-2 mt-4 overflow-x-auto no-scrollbar"></div>
+        </header>
+
+        <div id="sort-chips" class="flex items-center gap-2 px-5 py-3 shrink-0 bg-white border-b border-gray-100"></div>
+
+        <div id="points-list" class="flex-grow overflow-y-auto p-4 space-y-3 bg-slate-50"></div>
+
+        <nav id="bottom-nav" class="bg-white border-t border-gray-100 ui-layer shrink-0 flex items-center px-2 py-2"></nav>
+
+        <div id="detail-modal" class="absolute inset-0 ui-layer hidden">
+            <div id="detail-modal-backdrop" class="absolute inset-0 bg-black/40"></div>
+            <div class="absolute bottom-0 left-0 right-0 bg-white rounded-t-3xl p-5 shadow-2xl">
+                <div class="w-12 h-1.5 bg-gray-300 rounded-full mx-auto mb-4"></div>
+                <div class="flex items-start justify-between">
+                    <h2 id="detail-modal-title" class="font-bold text-lg text-gray-800 pr-4">--</h2>
+                    <button id="close-detail-modal" class="text-gray-400 hover:text-gray-600 shrink-0">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                <p class="text-sm text-gray-500 mt-1"><i class="fa-solid fa-location-dot mr-1"></i><span id="detail-modal-address">--</span></p>
+                <div class="flex items-center gap-3 mt-3">
+                    <span id="detail-modal-status" class="text-sm font-semibold">--</span>
+                    <span class="text-gray-300">·</span>
+                    <span class="text-sm text-gray-600"><i class="fa-solid fa-star text-amber-400 mr-1"></i><span id="detail-modal-rating">--</span></span>
+                </div>
+                <div id="detail-modal-tags" class="flex flex-wrap gap-1.5 mt-3"></div>
+                <p class="text-xs text-gray-400 mt-4">Horario referencial: Lun a Sáb, 09:00 - 18:00 hrs.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+    <script src="js/firebase-config.js"></script>
+    <script src="js/firebase-init.js"></script>
+    <script src="js/profile-store.js"></script>
+    <script src="js/auth-guard.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/recycling-data.js"></script>
+    <script src="js/reciclaje.js"></script>
+</body>
+</html>
